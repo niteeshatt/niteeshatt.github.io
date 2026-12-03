@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niteesh Attiganal Jagadeesh — Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Niteesh Attiganal Jagadeesh, ECE student at the University of Washington: wave energy converter hull design, EEG analysis, 6-DOF rocket simulation and embedded hardware.">
+<meta property="og:title" content="Niteesh Attiganal Jagadeesh — Engineering Portfolio">
+<meta property="og:description" content="Engineering portfolio of Niteesh Attiganal Jagadeesh, ECE student at the University of Washington: wave energy converter hull design, EEG analysis, 6-DOF rocket simulation and embedded hardware.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1117'/%3E%3Cpath d='M3 18h6l3-9 4 16 3-10 2 3h8' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d1117}
+*{box-sizing:border-box}
+a{color:var(--accent,#38bdf8)} a:hover{color:#e6edf3}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent,#38bdf8);outline-offset:2px}
+.mono{font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,monospace}
+.gridbg{background-image:linear-gradient(rgba(48,54,61,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(48,54,61,.28) 1px,transparent 1px);background-size:40px 40px}
+.bp{background-color:#0a0f15;background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:24px 24px}
+.card{transition:border-color .15s ease,opacity .15s ease,transform .15s ease}
+.card:hover{border-color:var(--accent,#38bdf8)!important;transform:translateY(-2px)}
+.btn{transition:border-color .15s ease,color .15s ease}
+.btn:hover{border-color:var(--accent,#38bdf8)!important;color:#e6edf3!important}
+.thumb:hover{border-color:var(--accent,#38bdf8)!important}
+.navlink{color:#8b949e;text-decoration:none}
+.navlink:hover{color:#e6edf3}
+.codebox::-webkit-scrollbar{width:8px;height:8px}
+.codebox::-webkit-scrollbar-thumb{background:#30363d}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page-template">
+
+<div style="--accent: {{accent}}; min-height: 100vh; background: #0d1117; color: #e6edf3; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; line-height: 1.55">
+
+<!-- ============ HERO ============ -->
+<header style="position: relative; overflow: hidden; border-bottom: 1px solid #30363d; background: #0d1117">
+  <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+  <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(13,17,23,0.55)"></div>
+
+  <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 32px">
+    <nav aria-label="Primary" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px 0; border-bottom: 1px solid #30363d">
+      <span class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #e6edf3">NAJ<span style="color: {{accent}}">_</span>PORTFOLIO</span>
+      <div class="mono" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px">
+        <a class="navlink" href="#toolchain">01 Toolchain</a>
+        <a class="navlink" href="#projects">02 Projects</a>
+        <a class="navlink" href="#experience">03 Experience</a>
+        <a class="navlink" href="#contact">04 Contact</a>
+      </div>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; padding: 96px 0 80px">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <span class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: {{accent}}">ENGINEERING DATASHEET · REV 2026.12</span>
+        <h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em">Niteesh Attiganal Jagadeesh</h1>
+        <p class="mono" style="margin: 0; font-size: 15px; color: #c9d1d9">Engineering Student, University of Washington (Junior Standing)<br>Mechanical Engineering <span style="color: {{accent}}">→</span> Electrical &amp; Computer Engineering</p>
+        <p style="margin: 0; max-width: 620px; font-size: 18px; color: #c9d1d9">Building at the intersection of mechatronics, simulation, and neurotechnology. Focused on computational neuroscience, biomedical engineering, and hands-on hardware systems.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+          <template data-for list="{{ links }}" as="l" hint-placeholder-count="4">
+            <a class="btn mono" href="{{ l.href }}" target="{{ l.target }}" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #30363d; background: rgba(13,17,23,0.85); color: #c9d1d9; text-decoration: none; font-size: 13px">
+              <span>{{ l.label }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+              <template data-if value="{{ l.pending }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 10px; color: #f59e0b; border: 1px solid rgba(245,158,11,0.5); padding: 1px 5px">UNSET</span>
+              </template>
+            </a>
+          </template>
+        </div>
+      </div>
+
+      <dl class="mono" style="flex: 1 1 300px; margin: 0; border: 1px solid #30363d; background: rgba(13,17,23,0.88); font-size: 12.5px">
+        <div style="padding: 10px 16px; border-bottom: 1px solid #30363d; color: #8b949e; letter-spacing: 0.08em">SPEC SHEET</div>
+        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #21262d"><dt style="color: #8b949e">INSTITUTION</dt><dd style="margin: 0">University of Washington</dd></div>
+        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #21262d"><dt style="color: #8b949e">STANDING</dt><dd style="margin: 0">Junior</dd></div>
+        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #21262d"><dt style="color: #8b949e">TRACK</dt><dd style="margin: 0">ME → ECE</dd></div>
+        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 16px"><dt style="color: #8b949e">FOCUS</dt><dd style="margin: 0">Mechatronics · Simulation · Neurotech</dd></div>
+      </dl>
+    </div>
+
+    <div class="mono" aria-hidden="true" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 0 20px; font-size: 11px; color: #8b949e; border-top: 1px solid #30363d">
+      <span>SIG.VIEW // 8 CH · SYNTHETIC EEG · 10 µV/div (ILLUSTRATIVE)</span>
+      <span>FP1 FP2 C3 C4 P3 P4 O1 O2</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 01 TOOLCHAIN ============ -->
+<section id="toolchain" class="gridbg" style="border-bottom: 1px solid #30363d">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 72px">
+    <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #30363d; padding-bottom: 16px; margin-bottom: 32px">
+      <span class="mono" style="font-size: 13px; color: {{accent}}">01</span>
+      <h2 class="mono" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.04em">TOOLCHAIN MATRIX</h2>
+      <span class="mono" style="font-size: 12px; color: #8b949e; margin-left: auto">SELECT A TOOL → HIGHLIGHTS PROJECTS BELOW</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0; border: 1px solid #30363d; background: #0d1117">
+      <template data-for list="{{ skillGroups }}" as="g" hint-placeholder-count="5">
+        <div style="padding: 20px; border-right: 1px solid #30363d; border-bottom: 1px solid #30363d; display: flex; flex-direction: column; gap: 12px">
+          <span class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #8b949e">{{ g.label }}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <template data-for list="{{ g.tools }}" as="t" hint-placeholder-count="3">
+              <button type="button" class="btn mono" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; font-size: 12px; background: {{ t.bg }}; color: {{ t.color }}; border: 1px solid {{ t.border }}">
+                {{ t.name }}<span style="font-size: 10px; color: {{ t.countColor }}">×{{ t.count }}</span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <div class="mono" role="status" style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; min-height: 44px; font-size: 13px; color: #8b949e">
+      <span style="color: #8b949e">&gt;</span>
+      <span style="color: {{ toolStatusColor }}">{{ toolStatus }}</span>
+      <template data-if value="{{ toolActive }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn mono" onClick="{{ clearTool }}" style="min-height: 36px; padding: 0 12px; background: transparent; color: #c9d1d9; border: 1px solid #30363d; font-size: 12px">CLEAR ✕</button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 PROJECTS ============ -->
+<section id="projects" style="border-bottom: 1px solid #30363d">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px">
+    <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #30363d; padding-bottom: 16px; margin-bottom: 24px">
+      <span class="mono" style="font-size: 13px; color: {{accent}}">02</span>
+      <h2 class="mono" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.04em">PROJECTS</h2>
+      <span class="mono" style="font-size: 12px; color: #8b949e; margin-left: auto">{{ projectCountLabel }}</span>
+    </div>
+
+    <div role="group" aria-label="Filter projects by category" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px">
+      <template data-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+        <button type="button" class="btn mono" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 16px; font-size: 13px; background: {{ f.bg }}; color: {{ f.color }}; border: 1px solid {{ f.border }}">{{ f.label }} <span style="opacity: 0.7">[{{ f.count }}]</span></button>
+      </template>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px">
+      <template data-for list="{{ cards }}" as="p" hint-placeholder-count="4">
+        <button type="button" class="card" onClick="{{ p.open }}" aria-label="Open datasheet: {{ p.title }}" style="display: flex; flex-direction: column; gap: 14px; text-align: left; padding: 24px; min-height: 300px; background: #0d1117; color: #e6edf3; border: 1px solid {{ p.border }}; opacity: {{ p.opacity }}">
+          <span style="display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%">
+            <span class="mono" style="font-size: 12px; color: {{ p.codeColor }}">{{ p.code }}</span>
+            <span style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end">
+              <template data-for list="{{ p.cats }}" as="c" hint-placeholder-count="1">
+                <span class="mono" style="font-size: 10.5px; padding: 2px 8px; border: 1px solid #30363d; color: #8b949e">{{ c }}</span>
+              </template>
+            </span>
+          </span>
+          <span style="font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em">{{ p.title }}</span>
+          <span class="mono" style="font-size: 12.5px; color: #8b949e">{{ p.role }} — {{ p.org }}</span>
+          <span style="font-size: 15px; color: #c9d1d9">{{ p.summary }}</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto">
+            <template data-for list="{{ p.toolChips }}" as="t" hint-placeholder-count="3">
+              <span class="mono" style="font-size: 11px; padding: 3px 8px; border: 1px solid {{ t.border }}; color: {{ t.color }}; background: {{ t.bg }}">{{ t.name }}</span>
+            </template>
+          </span>
+          <span class="mono" style="font-size: 12px; color: {{accent}}; border-top: 1px solid #21262d; padding-top: 12px; width: 100%">OPEN DATASHEET →</span>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 EXPERIENCE ============ -->
+<section id="experience" class="gridbg" style="border-bottom: 1px solid #30363d">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px">
+    <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #30363d; padding-bottom: 16px; margin-bottom: 40px">
+      <span class="mono" style="font-size: 13px; color: {{accent}}">03</span>
+      <h2 class="mono" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.04em">EXPERIENCE &amp; EDUCATION</h2>
+    </div>
+
+    <ol style="list-style: none; margin: 0; padding: 0; border-left: 1px solid #30363d; margin-left: 8px">
+      <template data-for list="{{ timeline }}" as="e" hint-placeholder-count="5">
+        <li style="position: relative; padding: 0 0 40px 32px">
+          <span aria-hidden="true" style="position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; background: #0d1117; border: 2px solid {{ e.dot }}"></span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline">
+            <span class="mono" style="font-size: 12px; color: #8b949e; min-width: 180px">{{ e.dates }}</span>
+            <span class="mono" style="font-size: 10.5px; padding: 2px 8px; border: 1px solid #30363d; color: {{ e.dot }}">{{ e.kind }}</span>
+          </div>
+          <div style="font-size: 19px; font-weight: 600; margin-top: 8px">{{ e.title }}</div>
+          <div class="mono" style="font-size: 13px; color: #c9d1d9; margin-top: 2px">{{ e.org }}</div>
+          <p style="margin: 8px 0 0; max-width: 720px; font-size: 15px; color: #8b949e">{{ e.note }}</p>
+        </li>
+      </template>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 04 CONTACT / FOOTER ============ -->
+<footer id="contact">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span class="mono" style="font-size: 13px; color: {{accent}}">04 — CONTACT</span>
+      <span style="font-size: 26px; font-weight: 600">Open to research, internship and lab roles.</span>
+      <span class="mono" style="font-size: 13px; color: #8b949e">Email: <a href="mailto:niteeshatt@gmail.com">niteeshatt@gmail.com</a></span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <template data-for list="{{ links }}" as="l" hint-placeholder-count="4">
+        <a class="btn mono" href="{{ l.href }}" target="{{ l.target }}" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #30363d; color: #c9d1d9; text-decoration: none; font-size: 13px">{{ l.label }}</a>
+      </template>
+    </div>
+  </div>
+  <div class="mono" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px 32px; border-top: 1px solid #30363d; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #8b949e">
+    <span>© 2026 Niteesh Attiganal Jagadeesh</span>
+    <span>Seattle, WA · University of Washington</span>
+  </div>
+</footer>
+
+<!-- ============ PROJECT MODAL ============ -->
+<template data-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(1,4,9,0.8); display: flex; align-items: center; justify-content: center; padding: 24px">
+    <div role="dialog" aria-modal="true" aria-label="{{ m.title }}" onClick="{{ stop }}" style="width: 100%; max-width: 980px; max-height: calc(100vh - 48px); overflow: auto; background: #0d1117; border: 1px solid #30363d; box-shadow: 0 24px 64px rgba(0,0,0,0.5)">
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid #30363d">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <span class="mono" style="font-size: 12px; color: {{accent}}">{{ m.code }} · {{ m.catLine }}</span>
+          <span style="font-size: 24px; font-weight: 600; line-height: 1.2">{{ m.title }}</span>
+          <span class="mono" style="font-size: 12.5px; color: #8b949e">{{ m.role }} — {{ m.org }}</span>
+        </div>
+        <button type="button" class="btn" onClick="{{ closeModal }}" aria-label="Close datasheet" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; color: #c9d1d9; border: 1px solid #30363d">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <div role="tablist" aria-label="Datasheet sections" style="display: flex; flex-wrap: wrap; gap: 0; padding: 0 28px; border-bottom: 1px solid #30363d">
+        <template data-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+          <button type="button" role="tab" class="mono" aria-selected="{{ tb.selected }}" onClick="{{ tb.pick }}" style="min-height: 46px; padding: 0 16px; background: transparent; border: 0; border-bottom: 2px solid {{ tb.line }}; color: {{ tb.color }}; font-size: 12.5px; letter-spacing: 0.04em">{{ tb.label }}</button>
+        </template>
+      </div>
+
+      <div role="tabpanel" style="padding: 28px">
+
+        <!-- OVERVIEW -->
+        <template data-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <p style="margin: 0; font-size: 17px; color: #e6edf3">{{ m.summary }}</p>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+              <template data-for list="{{ m.details }}" as="d" hint-placeholder-count="3">
+                <li style="display: grid; grid-template-columns: 44px 1fr; gap: 8px; font-size: 15px; color: #c9d1d9">
+                  <span class="mono" style="font-size: 12px; color: {{accent}}; padding-top: 2px">{{ d.n }}</span>
+                  <span>{{ d.text }}</span>
+                </li>
+              </template>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid #21262d">
+              <template data-for list="{{ m.tools }}" as="t" hint-placeholder-count="3">
+                <span class="mono" style="font-size: 11px; padding: 3px 8px; border: 1px solid #30363d; color: #c9d1d9">{{ t }}</span>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <!-- TECHNICAL SPECS -->
+        <template data-if value="{{ tabSpecs }}" hint-placeholder-val="{{ false }}">
+          <div style="overflow-x: auto; border: 1px solid #30363d">
+            <table class="mono" style="width: 100%; border-collapse: collapse; font-size: 13px">
+              <caption style="text-align: left; padding: 10px 16px; font-size: 11px; letter-spacing: 0.1em; color: #8b949e; border-bottom: 1px solid #30363d">TABLE {{ m.code }}-A · TECHNICAL SPECIFICATIONS</caption>
+              <tbody>
+                <template data-for list="{{ m.specs }}" as="s" hint-placeholder-count="5">
+                  <tr>
+                    <th scope="row" style="text-align: left; vertical-align: top; width: 34%; padding: 10px 16px; font-weight: 500; color: #8b949e; border-bottom: 1px solid #21262d">{{ s.k }}</th>
+                    <td style="padding: 10px 16px; color: #e6edf3; border-bottom: 1px solid #21262d">{{ s.v }}</td>
+                  </tr>
+                </template>
+                <tr>
+                  <th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px; font-weight: 500; color: #8b949e">Toolchain</th>
+                  <td style="padding: 10px 16px; color: {{accent}}">{{ m.toolLine }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </template>
+
+        <!-- MEDIA / DEMO -->
+        <template data-if value="{{ tabMedia }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 28px">
+
+            <!-- Rocket sub-view switcher -->
+            <template data-if value="{{ isRocket }}" hint-placeholder-val="{{ false }}">
+              <div role="group" aria-label="Media views" style="display: flex; flex-wrap: wrap; gap: 8px">
+                <template data-for list="{{ rViews }}" as="rv" hint-placeholder-count="3">
+                  <button type="button" class="btn mono" onClick="{{ rv.pick }}" aria-pressed="{{ rv.pressed }}" style="min-height: 40px; padding: 0 14px; font-size: 12px; background: {{ rv.bg }}; color: {{ rv.color }}; border: 1px solid {{ rv.border }}">{{ rv.label }}</button>
+                </template>
+              </div>
+            </template>
+
+            <!-- Rocket: simulation video -->
+            <template data-if value="{{ showVideo }}" hint-placeholder-val="{{ false }}">
+              <figure style="margin: 0; border: 1px solid #30363d">
+                <div style="position: relative; aspect-ratio: 16 / 9; background: #010409">
+                  <video muted="{{ true }}" loop="{{ true }}" controls="{{ true }}" playsInline="{{ true }}" preload="none" aria-label="6-DOF rocket flight simulation" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: #010409"></video>
+                  <div class="bp" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 56px; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
+                    <span class="mono" style="font-size: 13px; color: #e6edf3">POSTER / VIDEO SLOT · 16:9</span>
+                    <span class="mono" style="font-size: 11.5px; color: #8b949e">[ADD FILE] rocket_6dof_flight.mp4 · poster: rocket_6dof_poster.png</span>
+                  </div>
+                </div>
+                <figcaption class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid #30363d; font-size: 12px; color: #8b949e">
+                  <span><span style="color: {{accent}}">FIG. 03-1</span> — Simscape Multibody / Mechanics Explorer flight animation, 6-DOF.</span>
+                  <span>[RUN CONDITIONS · WIND · FIN LAW]</span>
+                </figcaption>
+              </figure>
+            </template>
+
+            <!-- Gallery (all projects; rocket → plots view) -->
+            <template data-if value="{{ showGallery }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+                  <span class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #8b949e">{{ m.galleryTitle }}</span>
+                  <span class="mono" style="font-size: 11px; color: #8b949e">{{ gCounter }}</span>
+                </div>
+                <div style="position: relative; border: 1px solid #30363d">
+                  <template data-if value="{{ cur.hasSrc }}" hint-placeholder-val="{{ false }}">
+                    <img src="{{ cur.src }}" alt="{{ cur.label }}" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #010409">
+                  </template>
+                  <template data-if value="{{ cur.noSrc }}" hint-placeholder-val="{{ true }}">
+                    <div class="bp" style="aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center">
+                      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6M3 3v6M21 3h-6M21 3v6M3 21h6M3 21v-6M21 21h-6M21 21v-6"></path><circle cx="12" cy="12" r="3"></circle><path d="M12 7v2M12 15v2M7 12h2M15 12h2"></path></svg>
+                      <span style="font-size: 17px; font-weight: 500; color: #e6edf3">{{ cur.label }}</span>
+                      <span class="mono" style="font-size: 12px; color: #8b949e">[ADD IMAGE] {{ cur.file }}</span>
+                    </div>
+                  </template>
+                  <button type="button" class="btn mono" onClick="{{ openLightbox }}" aria-label="View fullscreen" style="position: absolute; top: 12px; right: 12px; min-height: 40px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: rgba(13,17,23,0.9); color: #c9d1d9; border: 1px solid #30363d; font-size: 11.5px">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>FULLSCREEN
+                  </button>
+                </div>
+                <div role="group" aria-label="Thumbnails" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px">
+                  <template data-for list="{{ thumbs }}" as="th" hint-placeholder-count="3">
+                    <button type="button" class="thumb bp" onClick="{{ th.pick }}" aria-label="Show {{ th.label }}" aria-pressed="{{ th.pressed }}" style="aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px; padding: 8px; text-align: left; color: #c9d1d9; border: 1px solid {{ th.border }}">
+                      <span class="mono" style="font-size: 10px; color: {{ th.numColor }}">{{ th.n }}</span>
+                      <span style="font-size: 11.5px; line-height: 1.3">{{ th.label }}</span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <!-- Rocket: MATLAB code preview -->
+            <template data-if value="{{ showCode }}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #30363d; background: #010409">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 0 0 14px; border-bottom: 1px solid #30363d">
+                  <span class="mono" style="font-size: 12px; color: #8b949e">rocketAero.m <span style="color: #8b949e">· MATLAB Function block in rocketsim.slx</span></span>
+                  <button type="button" class="btn mono" onClick="{{ copyCode }}" style="min-height: 44px; padding: 0 16px; background: transparent; color: {{ copyColor }}; border: 0; border-left: 1px solid #30363d; font-size: 12px">{{ copyLabel }}</button>
+                </div>
+                <div class="mono codebox" role="region" aria-label="MATLAB code" tabindex="0" style="max-height: 380px; overflow: auto; font-size: 12.5px; line-height: 20px; padding: 12px 0">
+                  <template data-for list="{{ codeLines }}" as="ln" hint-placeholder-count="12">
+                    <div style="display: flex; white-space: pre; width: max-content; min-width: 100%">
+                      <span aria-hidden="true" style="flex: none; width: 52px; text-align: right; padding-right: 18px; color: #6e7681; user-select: none">{{ ln.n }}</span>
+                      <code style="font-family: inherit"><template data-for list="{{ ln.toks }}" as="tk" hint-placeholder-count="2"><span style="color: {{ tk.c }}">{{ tk.t }}</span></template></code>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <!-- WEC: hull trade-off comparison -->
+            <template data-if value="{{ isWec }}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #30363d">
+                <div class="mono" style="padding: 10px 16px; font-size: 11px; letter-spacing: 0.1em; color: #8b949e; border-bottom: 1px solid #30363d">HULL TRADE-OFF · CONCEPT A vs CONCEPT B · TRANSVERSE SECTION, NTS</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr))">
+                  <figure class="bp" style="margin: 0; padding: 16px; border-right: 1px solid #30363d; display: flex; flex-direction: column; gap: 8px">
+                    <svg viewBox="0 0 280 140" role="img" aria-label="Transverse section of a wide flat-bottom barge hull with bilge keels and a centerline sliding mass" style="width: 100%; height: auto">
+                      <line x1="8" y1="60" x2="272" y2="60" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4"></line>
+                      <text x="10" y="54" fill="#38bdf8" font-size="8" font-family="JetBrains Mono, monospace">WL</text>
+                      <path d="M30 36 H250 V100 Q250 110 240 110 H40 Q30 110 30 100 Z" fill="none" stroke="#e6edf3" stroke-width="1.5"></path>
+                      <line x1="36" y1="106" x2="22" y2="122" stroke="#e6edf3" stroke-width="2"></line>
+                      <line x1="244" y1="106" x2="258" y2="122" stroke="#e6edf3" stroke-width="2"></line>
+                      <line x1="48" y1="92" x2="232" y2="92" stroke="#8b949e" stroke-width="1" stroke-dasharray="3 3"></line>
+                      <rect x="122" y="74" width="36" height="16" fill="none" stroke="#f59e0b" stroke-width="1.5"></rect>
+                      <line x1="140" y1="20" x2="140" y2="130" stroke="#6e7681" stroke-width="0.75" stroke-dasharray="8 3 2 3"></line>
+                      <text x="200" y="132" fill="#8b949e" font-size="8" font-family="JetBrains Mono, monospace">BILGE KEEL</text>
+                      <text x="164" y="86" fill="#f59e0b" font-size="8" font-family="JetBrains Mono, monospace">MASS</text>
+                    </svg>
+                    <figcaption style="display: flex; flex-direction: column; gap: 2px">
+                      <span class="mono" style="font-size: 11px; color: {{accent}}">CONCEPT A</span>
+                      <span style="font-size: 15px; font-weight: 600">Wide Flat-Bottom Barge with Bilge Keels</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="bp" style="margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+                    <svg viewBox="0 0 280 140" role="img" aria-label="Transverse section of a catamaran hull with two demi-hulls, a cross-deck and a deck-mounted sliding mass" style="width: 100%; height: auto">
+                      <line x1="8" y1="72" x2="272" y2="72" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4"></line>
+                      <text x="10" y="66" fill="#38bdf8" font-size="8" font-family="JetBrains Mono, monospace">WL</text>
+                      <rect x="30" y="34" width="220" height="16" fill="none" stroke="#e6edf3" stroke-width="1.5"></rect>
+                      <path d="M30 50 H90 V102 Q90 112 80 112 H40 Q30 112 30 102 Z" fill="none" stroke="#e6edf3" stroke-width="1.5"></path>
+                      <path d="M190 50 H250 V102 Q250 112 240 112 H200 Q190 112 190 102 Z" fill="none" stroke="#e6edf3" stroke-width="1.5"></path>
+                      <line x1="48" y1="30" x2="232" y2="30" stroke="#8b949e" stroke-width="1" stroke-dasharray="3 3"></line>
+                      <rect x="122" y="14" width="36" height="16" fill="none" stroke="#f59e0b" stroke-width="1.5"></rect>
+                      <line x1="140" y1="6" x2="140" y2="130" stroke="#6e7681" stroke-width="0.75" stroke-dasharray="8 3 2 3"></line>
+                      <text x="100" y="128" fill="#8b949e" font-size="8" font-family="JetBrains Mono, monospace">DEMI-HULL SPACING</text>
+                      <text x="164" y="26" fill="#f59e0b" font-size="8" font-family="JetBrains Mono, monospace">MASS</text>
+                    </svg>
+                    <figcaption style="display: flex; flex-direction: column; gap: 2px">
+                      <span class="mono" style="font-size: 11px; color: {{accent}}">CONCEPT B</span>
+                      <span style="font-size: 15px; font-weight: 600">Catamaran</span>
+                    </figcaption>
+                  </figure>
+                </div>
+                <div style="overflow-x: auto; border-top: 1px solid #30363d">
+                  <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px">
+                    <thead>
+                      <tr class="mono" style="font-size: 11px; letter-spacing: 0.06em; color: #8b949e">
+                        <th scope="col" style="text-align: left; padding: 10px 16px; border-bottom: 1px solid #30363d; font-weight: 500; width: 22%">CRITERION</th>
+                        <th scope="col" style="text-align: left; padding: 10px 16px; border-bottom: 1px solid #30363d; font-weight: 500">A · BARGE + BILGE KEELS</th>
+                        <th scope="col" style="text-align: left; padding: 10px 16px; border-bottom: 1px solid #30363d; font-weight: 500">B · CATAMARAN</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template data-for list="{{ tradeRows }}" as="r" hint-placeholder-count="5">
+                        <tr>
+                          <th scope="row" class="mono" style="text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid #21262d; font-weight: 500; font-size: 12px; color: #c9d1d9">{{ r.k }}</th>
+                          <td style="vertical-align: top; padding: 12px 16px; border-bottom: 1px solid #21262d; color: #c9d1d9">{{ r.a }}</td>
+                          <td style="vertical-align: top; padding: 12px 16px; border-bottom: 1px solid #21262d; color: #c9d1d9">{{ r.b }}</td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="mono" style="margin: 0; padding: 10px 16px; font-size: 11.5px; color: #8b949e">Qualitative screening. GM_T values pending hydrostatic model; final call after tank testing.</p>
+              </div>
+            </template>
+
+            <!-- WEC: 3D model slot -->
+            <template data-if value="{{ isWec }}" hint-placeholder-val="{{ false }}">
+              <div id="wec-model-viewer" style="position: relative; height: 440px; border: 1px solid #30363d; background: #010409">
+                <canvas ref="{{ glRef }}" role="img" aria-label="Interactive 3D model of the scaled WEC hull. Drag to orbit, scroll to zoom." style="display: block; width: 100%; height: 100%; cursor: grab; touch-action: none"></canvas>
+                <div class="mono" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; font-size: 11px; color: #8b949e; border-bottom: 1px solid #21262d; pointer-events: none">
+                  <span><span style="color: {{accent}}">3D MODEL</span> · Part 1 · Onshape glTF export</span>
+                  <span>DRAG TO ORBIT · SCROLL TO ZOOM · DOUBLE-CLICK TO RESET</span>
+                </div>
+                <template data-if value="{{ viewerMsgShow }}" hint-placeholder-val="{{ true }}">
+                  <div class="mono" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8b949e; pointer-events: none">{{ viewerMsg }}</div>
+                </template>
+              </div>
+            </template>
+
+          </div>
+        </template>
+
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- ============ LIGHTBOX ============ -->
+<template data-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Fullscreen image viewer" onClick="{{ closeLightbox }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(1,4,9,0.96); display: flex; flex-direction: column; padding: 20px">
+    <div onClick="{{ stop }}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px">
+      <span class="mono" style="font-size: 12px; color: #c9d1d9">{{ m.code }} · {{ cur.label }} <span style="color: #8b949e">· {{ gCounter }}</span></span>
+      <button type="button" class="btn" onClick="{{ closeLightbox }}" aria-label="Close fullscreen" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; color: #c9d1d9; border: 1px solid #30363d">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div onClick="{{ stop }}" style="flex: 1; min-height: 0; display: flex; align-items: center; gap: 12px">
+      <button type="button" class="btn" onClick="{{ prevImg }}" aria-label="Previous image" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; color: #c9d1d9; border: 1px solid #30363d">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+      <div style="flex: 1; min-width: 0; height: 100%; border: 1px solid #30363d">
+        <template data-if value="{{ cur.hasSrc }}" hint-placeholder-val="{{ false }}">
+          <img src="{{ cur.src }}" alt="{{ cur.label }}" style="display: block; width: 100%; height: 100%; object-fit: contain">
+        </template>
+        <template data-if value="{{ cur.noSrc }}" hint-placeholder-val="{{ true }}">
+          <div class="bp" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px">
+            <span style="font-size: 22px; font-weight: 500">{{ cur.label }}</span>
+            <span class="mono" style="font-size: 12.5px; color: #8b949e">[ADD IMAGE] {{ cur.file }}</span>
+          </div>
+        </template>
+      </div>
+      <button type="button" class="btn" onClick="{{ nextImg }}" aria-label="Next image" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; color: #c9d1d9; border: 1px solid #30363d">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </div>
+</template>
+
+</div>
+</template>
+<noscript><p style="color:#e6edf3;font-family:sans-serif;padding:32px">This portfolio needs JavaScript enabled.</p></noscript>
+<script src="runtime.js"></script>
+<script>
+
+var AMBER = '#f59e0b';
+
+var PROJECTS = [
+  {
+    id: 'wec', code: 'P-01',
+    title: 'Scaled Wave Energy Converter (WEC) Hull',
+    role: 'Mechanical Engineer, Structures Subteam', org: 'Washington Wave (UW)',
+    cats: ['Mechanical / CAD'],
+    tools: ['SOLIDWORKS', 'Onshape', 'Hydrostatic Modeling'],
+    summary: 'Scaled wave-tank hull for the Marine Energy Collegiate Competition, packaging an internal linear sliding mass for pitch-driven response.',
+    details: [
+      'Designing a scaled WEC hull (10–12 in wave tank model representing a 6 m full-scale system) for the Marine Energy Collegiate Competition (MECC).',
+      'Packaging an internal linear sliding mass to maximize pitch response while minimizing roll instability.',
+      'Evaluating hull geometries (flat-bottom barge with bilge keels vs. catamaran) for metacentric stability and tank-testing practicality.'
+    ],
+    specs: [
+      ['Program', 'Marine Energy Collegiate Competition (MECC)'],
+      ['Model scale', '10–12 in wave-tank model'],
+      ['Full-scale reference', '6 m system'],
+      ['Internal mechanism', 'Linear sliding mass'],
+      ['Design objective', 'Maximize pitch response; minimize roll instability'],
+      ['Concepts', 'Flat-bottom barge w/ bilge keels · Catamaran'],
+      ['Selection criteria', 'Metacentric stability · tank-testing practicality'],
+      ['Status', 'In design']
+    ],
+    galleryTitle: 'CAD RENDER GALLERY · SOLIDWORKS / ONSHAPE',
+    gallery: [
+      { label: 'Isometric hull view (Onshape Part Studio)', file: 'wec_hull_onshape.png', src: 'assets/wec_hull_onshape.png' },
+      { label: 'Hull drawing, Part 1 (scale 1:6, inches)', file: 'wec_hull_drawing.png', src: 'assets/wec_hull_drawing.png' },
+      { label: 'Internal linear sliding-mass cutaway', file: 'wec_sliding_mass_cutaway.png', src: '' }
+    ]
+  },
+  {
+    id: 'eeg', code: 'P-02',
+    title: 'EEG Brain Scan Analysis & 3D Visualization',
+    role: 'Student Researcher & Electrical Engineer', org: 'Synaptech (UW)',
+    cats: ['Embedded / Neurotech', 'Simulation & Data'],
+    tools: ['R', 'MATLAB', 'OpenBCI Ultracortex Mark IV'],
+    summary: 'Feature extraction from raw EEG datasets in R, and a real-time 3D brain visualization pipeline in MATLAB driven by an OpenBCI headset.',
+    details: [
+      'Analyzing raw EEG brain scan datasets in R to extract signal features and patterns.',
+      'Developing real-time 3D brain visualization workflows in MATLAB interfaced with an OpenBCI Ultracortex Mark IV headset.'
+    ],
+    specs: [
+      ['Acquisition hardware', 'OpenBCI Ultracortex Mark IV headset'],
+      ['Offline analysis', 'R — signal feature and pattern extraction'],
+      ['Visualization', 'MATLAB — real-time 3D brain rendering'],
+      ['Input data', 'Raw EEG brain scan datasets'],
+      ['Channels / sample rate', '[CHANNEL COUNT] / [Hz]']
+    ],
+    galleryTitle: 'ANALYSIS & VISUALIZATION GALLERY · R / MATLAB',
+    gallery: [
+      { label: 'Raw EEG — multichannel time series (R)', file: 'eeg_raw_timeseries.png', src: '' },
+      { label: 'Extracted signal features (R)', file: 'eeg_features.png', src: '' },
+      { label: 'Real-time 3D brain visualization (MATLAB)', file: 'matlab_3d_brain.png', src: '' },
+      { label: 'Ultracortex Mark IV setup', file: 'ultracortex_setup.jpg', src: '' }
+    ]
+  },
+  {
+    id: 'rocket', code: 'P-03',
+    title: '6-DOF Rocket Dynamics Simulation & Modular Class-F Rocket',
+    role: 'Project Lead & Former President', org: 'Kodiak Engineering Club',
+    cats: ['Simulation & Data', 'Mechanical / CAD'],
+    tools: ['MATLAB', 'Simulink', 'Simscape Multibody', 'Onshape', 'SOLIDWORKS', 'ESP32', 'ABS 3D Printing', 'Fiberglass'],
+    summary: 'Led the design, build and launch of a modular Class-F rocket with active parachute recovery; building a 6-DOF Simulink/Simscape model straight from the Onshape CAD.',
+    details: [
+      'Led a student team to design, fabricate (3D-printed ABS + fiberglass airframe), and launch a modular Class-F model rocket with an active parachute recovery system.',
+      'Integrated an ESP32-based GPS, altimeter and telemetry payload; designed and evaluated the nose cone and fins in SOLIDWORKS.',
+      'Building a 6-DOF Simulink and Simscape Multibody simulation imported directly from Onshape CAD, integrating passive aerodynamics and dynamic fin control.'
+    ],
+    specs: [
+      ['Vehicle', 'Modular Class-F model rocket'],
+      ['Airframe', '3D-printed ABS + fiberglass'],
+      ['Recovery', 'Active parachute recovery system'],
+      ['Avionics payload', 'ESP32 · GPS · altimeter · telemetry'],
+      ['Nose cone & fins', 'Designed and evaluated in SOLIDWORKS'],
+      ['Simulation', '6-DOF · Simulink + Simscape Multibody'],
+      ['CAD pipeline', 'Onshape → Simscape Multibody import'],
+      ['Aerodynamics', 'Passive aero model + dynamic fin control'],
+      ['Role', 'Project lead; former club president']
+    ],
+    galleryTitle: 'SCREENSHOTS & PLOTS · SIMULINK / TELEMETRY',
+    gallery: [
+      { label: 'rocketsim.slx: 6DOF (Quaternion) plant with rocketAero feedback', file: 'rocketsim_simulink.png', src: 'assets/rocketsim_simulink.png' },
+      { label: 'Rocket geometry in Simscape File Solid (Onshape assembly)', file: 'rocket_file_solid.png', src: 'assets/rocket_file_solid.png' },
+      { label: 'Scope output, 0–5.2 s simulated flight', file: 'rocket_scope.png', src: 'assets/rocket_scope.png' },
+      { label: 'Attitude & fin deflection telemetry', file: 'telemetry_attitude_fins.png', src: '' }
+    ]
+  },
+  {
+    id: 'hw', code: 'P-04',
+    title: 'Embedded Hardware, Local AI & Board-Level Repair',
+    role: 'Independent Builder', org: 'Personal lab',
+    cats: ['Embedded / Neurotech'],
+    tools: ['Raspberry Pi 5', 'ESP32', 'Arduino', 'Arch Linux', 'Soldering', 'PCB Assembly'],
+    summary: 'Headless Raspberry Pi 5 hosting local AI agents, ESP32/Arduino prototypes, and component-level laptop repair on the bench.',
+    details: [
+      'Configured an 8GB Raspberry Pi 5 over SSH to host local AI agents (OpenClaw, Hermes) alongside custom Arch Linux setups.',
+      'Built microcontroller prototypes with ESP32/Arduino and performed board-level laptop repair.'
+    ],
+    specs: [
+      ['Host', 'Raspberry Pi 5 · 8 GB · headless over SSH'],
+      ['Local agents', 'OpenClaw, Hermes'],
+      ['OS', 'Custom Arch Linux setups'],
+      ['Microcontrollers', 'ESP32, Arduino'],
+      ['Bench work', 'Soldering · PCB assembly · board-level laptop repair']
+    ],
+    galleryTitle: 'BUILD LOG GALLERY',
+    gallery: [
+      { label: 'Raspberry Pi 5 headless agent host', file: 'pi5_agent_host.jpg', src: '' },
+      { label: 'ESP32 / Arduino prototype', file: 'esp32_prototype.jpg', src: '' },
+      { label: 'Board-level laptop repair — bench', file: 'laptop_board_repair.jpg', src: '' }
+    ]
+  }
+];
+
+var SKILL_GROUPS = [
+  { label: 'CAD', tools: ['SOLIDWORKS', 'Onshape'] },
+  { label: 'SIMULATION', tools: ['MATLAB', 'Simulink', 'Simscape Multibody', 'Hydrostatic Modeling'] },
+  { label: 'DATA / LANGUAGES', tools: ['R', 'Python'] },
+  { label: 'EMBEDDED / NEURO HW', tools: ['OpenBCI Ultracortex Mark IV', 'Raspberry Pi 5', 'ESP32', 'Arduino', 'Arch Linux'] },
+  { label: 'FABRICATION', tools: ['ABS 3D Printing', 'Fiberglass', 'Soldering', 'PCB Assembly'] }
+];
+
+var FILTERS = ['All', 'Mechanical / CAD', 'Simulation & Data', 'Embedded / Neurotech'];
+
+var TIMELINE = [
+  { dates: 'ONGOING', kind: 'INDEPENDENT', title: 'Independent Builder', org: 'Embedded hardware · local AI · repair', note: 'Raspberry Pi 5 agent host on Arch Linux, ESP32/Arduino prototypes, board-level laptop repair.' },
+  { dates: 'OCT 2026 – PRESENT', kind: 'TEAM', title: 'Engineer, Structures Team', org: 'Washington Wave (UW)', note: 'Wave energy converter buoy structures for the Marine Energy Collegiate Competition: waterproofing, control-surface integration, and structural trade-offs for the marine prototype.' },
+  { dates: 'OCT 2026 – PRESENT', kind: 'RESEARCH', title: 'Student Researcher, Electrical Engineering', org: 'Synaptech (UW)', note: 'Interactive 3D brain model built around an OpenBCI Ultracortex Mark IV headset; live EEG analysis in R using signal-processing methods.' },
+  { dates: '2026 – PRESENT', kind: 'EDUCATION', title: 'University of Washington, Seattle', org: 'B.S., Electrical and Computer Engineering · Junior', note: 'Transferred from Cascadia College (A.S., General Engineering).', edu: true },
+  { dates: 'MAR 2026 – PRESENT', kind: 'OUTREACH', title: 'Student Team Member', org: 'STEM Transfer Partnerships', note: 'Works with faculty mentors and project teams to connect students with applied STEM research and engineering pathways.' },
+  { dates: 'JAN 2026 – MAR 2026', kind: 'WORK', title: 'General Manager', org: 'Steamoji Inc.', note: 'Supervised 11 facilitators, ran equipment and safety protocols, and taught robotics and engineering concepts to 120+ students and parents.' },
+  { dates: 'JUN 2025 – AUG 2025', kind: 'RESEARCH', title: 'Undergraduate Researcher', org: 'SEAL Lab, University of Washington', note: 'Very-low-frequency antenna project; documented technical findings and synthesized data supporting a NASA ROSES grant application.' },
+  { dates: 'SEP 2024 – JUN 2026', kind: 'LEADERSHIP', title: 'President', org: 'Cascadia College Engineering Club', note: 'Led the modular model rocket from design through launch, with an ESP32 GPS / altimeter / telemetry payload and SOLIDWORKS nose cone and fins. Coordinated an AI conversational mascot for a 500+ participant university hackathon.' },
+  { dates: '2024 – 2026', kind: 'EDUCATION', title: 'Cascadia College', org: 'A.S., General Engineering', note: 'Engineering transfer coursework.', edu: true }
+];
+
+var CODE = [
+  "function [F_aero, M_aero] = rocketAero(v_body, omega_body, DCM, v_wind_ned, rho, x_cg)",
+  "%#codegen",
+  "% Passive 6-DOF Model Rocket Aerodynamics",
+  "%",
+  "% Inputs:",
+  "%   v_body     - [3x1] Rocket velocity in body frame [m/s] (from 6DOF Vb)",
+  "%   omega_body - [3x1] Body angular rates [p; q; r] [rad/s] (from 6DOF Omega)",
+  "%   DCM        - [3x3] Inertial-to-Body Direction Cosine Matrix (from 6DOF DCM)",
+  "%   v_wind_ned - [3x1] Wind velocity in inertial NED frame [m/s]",
+  "%   rho        - [1x1] Air density [kg/m^3] (e.g., 1.225 at sea level)",
+  "%   x_cg       - [1x1] Current CG distance from nose tip [m] (time-varying)",
+  "%",
+  "% Outputs:",
+  "%   F_aero     - [3x1] Aerodynamic forces in body frame [N]",
+  "%   M_aero     - [3x1] Aerodynamic moments about CG in body frame [N*m]",
+  "%% 1. Rocket Geometry & Aero Parameters (Pull from OpenRocket / RASAero)",
+  "D_ref  = 0.075;                 % Airframe outer diameter [m] (e.g., 54mm)",
+  "A_ref  = pi * (D_ref/2)^2;      % Reference cross-sectional area [m^2]",
+  "x_cp   = 1.00;                  % Center of Pressure from nose tip [m]",
+  "C_D0   = 0.45;                  % Zero-AoA axial drag coefficient [-]",
+  "C_Na   = 11.0;                  % Normal force slope dCN/dalpha [1/rad]",
+  "C_lp   = 0.05;                  % Roll damping coefficient [-]",
+  "%% 2. Relative Airspeed & Wind Weathercocking",
+  "% Rotate inertial wind into body frame and compute velocity relative to air",
+  "v_wind_body = DCM * v_wind_ned;",
+  "v_rel       = v_body - v_wind_body;   % [u; v; w] relative to airmass",
+  "V           = norm(v_rel);",
+  "% Guard against division by zero on the launch pad",
+  "if V < 1e-3",
+  "    F_aero = zeros(3, 1);",
+  "    M_aero = zeros(3, 1);",
+  "    return;",
+  "end",
+  "u = v_rel(1);",
+  "v = v_rel(2);",
+  "w = v_rel(3);",
+  "q_dyn = 0.5 * rho * V^2;              % Dynamic pressure [Pa]",
+  "% Total angle of attack (angle between nose +X and relative velocity)",
+  "alpha_total = acos(max(-1, min(1, u / V)));",
+  "%% 3. Aerodynamic Forces (Body Frame)",
+  "% Axial drag (includes slight induced drag rise with AoA)",
+  "C_D = C_D0 * (1 + 2 * alpha_total^2);",
+  "Fx  = -q_dyn * A_ref * C_D * sign(u);",
+  "% Normal restoring forces (linearized for small-to-moderate AoA, < 15 deg)",
+  "% Opposes transverse velocity v and w",
+  "Fy  = -q_dyn * A_ref * C_Na * (v / V);",
+  "Fz  = -q_dyn * A_ref * C_Na * (w / V);",
+  "F_aero = [Fx; Fy; Fz];",
+  "%% 4. Restoring & Damping Moments (Body Frame)",
+  "% Static margin: positive when CP is aft of CG (statically stable)",
+  "L_sm = x_cp - x_cg;",
+  "% Position vector from CG to CP in body frame (+X is forward)",
+  "r_cp_cg = [-L_sm; 0; 0];",
+  "% Restoring moment: M = r x F (turns nose into the relative wind)",
+  "M_restore = cross(r_cp_cg, [0; Fy; Fz]);",
+  "% Aerodynamic pitch/yaw damping (fins sweeping through air)",
+  "% Proportional to V * L_sm^2 * omega",
+  "C_damp_aero = 0.5 * rho * V * A_ref * C_Na * (L_sm^2);",
+  "My_damp     = -C_damp_aero * omega_body(2);",
+  "Mz_damp     = -C_damp_aero * omega_body(3);",
+  "% Roll damping",
+  "Mx_damp     = -0.5 * rho * V * A_ref * (D_ref^2) * C_lp * omega_body(1);",
+  "M_aero = M_restore + [Mx_damp; My_damp; Mz_damp];"
+];
+
+var MODEL_URL = 'assets/wec_hull_part1.glb';
+
+var M4 = {
+  mul: function (a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; },
+  persp: function (fov, asp, n, f) { var t = 1 / Math.tan(fov / 2), o = new Float32Array(16); o[0] = t / asp; o[5] = t; o[10] = (f + n) / (n - f); o[11] = -1; o[14] = 2 * f * n / (n - f); return o; },
+  trans: function (x, y, z) { var o = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); return o; },
+  rotX: function (a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+  rotZ: function (a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); }
+};
+
+function parseGLB(buf) {
+  var dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46546C67) throw new Error('not a GLB');
+  var jsonLen = dv.getUint32(12, true);
+  var json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
+  var binStart = 20 + jsonLen + 8;
+  var SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
+  function acc(i) {
+    var a = json.accessors[i], bv = json.bufferViews[a.bufferView];
+    var off = binStart + (bv.byteOffset || 0) + (a.byteOffset || 0);
+    var n = a.count * SIZE[a.type];
+    var ct = a.componentType;
+    var bytes = ct === 5126 || ct === 5125 ? 4 : ct === 5123 ? 2 : 1;
+    var sl = buf.slice(off, off + n * bytes);
+    return ct === 5126 ? new Float32Array(sl) : ct === 5125 ? new Uint32Array(sl) : ct === 5123 ? new Uint16Array(sl) : new Uint8Array(sl);
+  }
+  var P = [], N = [], col = [0.62, 0.81, 0.93];
+  var mat = json.materials && json.materials[0];
+  if (mat && mat.pbrMetallicRoughness && mat.pbrMetallicRoughness.baseColorFactor) col = mat.pbrMetallicRoughness.baseColorFactor.slice(0, 3);
+  json.meshes.forEach(function (m) {
+    m.primitives.forEach(function (pr) {
+      var pos = acc(pr.attributes.POSITION);
+      var nor = pr.attributes.NORMAL != null ? acc(pr.attributes.NORMAL) : null;
+      var idx = pr.indices != null ? acc(pr.indices) : null;
+      var cnt = idx ? idx.length : pos.length / 3;
+      for (var i = 0; i < cnt; i++) {
+        var v = idx ? idx[i] : i;
+        P.push(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]);
+        if (nor) N.push(nor[v * 3], nor[v * 3 + 1], nor[v * 3 + 2]); else N.push(0, 0, 1);
+      }
+    });
+  });
+  var mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (var j = 0; j < P.length; j += 3) for (var k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], P[j + k]); mx[k] = Math.max(mx[k], P[j + k]); }
+  var c = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
+  var r = Math.hypot(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) / 2;
+  return { P: new Float32Array(P), N: new Float32Array(N), center: c, radius: r || 1, color: col };
+}
+
+var TRADE_ROWS = [
+  { k: 'Roll resistance', a: 'Wide beam gives a large waterplane; bilge keels add roll damping.', b: 'Demi-hull spacing gives high transverse stiffness.' },
+  { k: 'Pitch response', a: 'Long flat bottom follows wave slope; full-length rail for the mass.', b: 'Slender hulls; pitch coupling set by hull length and spacing.' },
+  { k: 'Metacentric height (GM_T)', a: '[GM_T — from hydrostatic model]', b: '[GM_T — from hydrostatic model]' },
+  { k: 'Sliding-mass packaging', a: 'Single open volume; straight centerline rail.', b: 'Rail sits on the cross-deck, raising the mass CG.' },
+  { k: 'Tank-testing practicality', a: 'One hull to fabricate, seal and ballast.', b: 'Two hulls to match and seal; more joints.' }
+];
+
+function tokenize(line) {
+  var out = [];
+  var re = /(%.*$)|('[^'\n]*')|\b(function|end|if|else|elseif|return|for|while|switch|case)\b|\b(norm|atan2|asin|acos|zeros|sqrt|sin|cos|abs|max|min|sign|cross|pi)\b|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)/g;
+  var last = 0, m;
+  while ((m = re.exec(line))) {
+    if (m[0].length === 0) { re.lastIndex++; continue; }
+    if (m.index > last) out.push({ t: line.slice(last, m.index), c: '#e6edf3' });
+    var c = m[1] ? '#8b949e' : m[2] ? '#7ee787' : m[3] ? '#f59e0b' : m[4] ? '#38bdf8' : '#a5d6ff';
+    out.push({ t: m[0], c: c });
+    last = m.index + m[0].length;
+  }
+  if (last < line.length) out.push({ t: line.slice(last), c: '#e6edf3' });
+  return out;
+}
+
+var CODE_LINES = CODE.map(function (l, i) { return { n: i + 1, toks: tokenize(l) }; });
+
+var CHANNELS = ['FP1', 'FP2', 'C3', 'C4', 'P3', 'P4', 'O1', 'O2'].map(function (name, i) {
+  var r = function (a, b) { return a + Math.random() * (b - a); };
+  return {
+    name: name,
+    comps: [
+      { f: r(0.6, 1.4), a: 0.55, p: r(0, 6.28) },
+      { f: r(4.5, 6.5), a: 0.22, p: r(0, 6.28) },
+      { f: r(8.5, 11.5), a: 0.3, p: r(0, 6.28), burst: r(0.08, 0.2) },
+      { f: r(17, 24), a: 0.08, p: r(0, 6.28) }
+    ]
+  };
+});
+
+class Component extends DCLogic {
+  state = { filter: 'All', tool: null, openId: null, tab: 'overview', gIdx: 0, lightbox: false, rView: 'video', copied: false, viewer: 'loading' };
+  cv = null;
+  raf = 0;
+  setCanvas = (el) => { this.cv = el; };
+  glRef = (el) => {
+    if (el === this.glCanvas) return;
+    this.stopViewer();
+    this.glCanvas = el;
+    if (el) this.startViewer(el);
+  };
+
+  stopViewer() {
+    if (this.v) { cancelAnimationFrame(this.v.raf); if (this.v.off) this.v.off(); }
+    this.v = null;
+  }
+
+  startViewer(canvas) {
+    var gl = canvas.getContext('webgl', { antialias: true });
+    if (!gl) { this.setState({ viewer: 'error' }); return; }
+    var v = { yaw: -0.65, pitch: -1.05, zoom: 1, auto: true, raf: 0, gl: gl, canvas: canvas };
+    this.v = v;
+    if (this.state.viewer !== 'loading') this.setState({ viewer: 'loading' });
+    var self = this;
+
+    var vs = 'attribute vec3 p; attribute vec3 n; uniform mat4 mvp; uniform mat4 mv; varying vec3 vn; void main(){ vn = (mv * vec4(n, 0.0)).xyz; gl_Position = mvp * vec4(p, 1.0); }';
+    var fs = 'precision mediump float; varying vec3 vn; uniform vec3 col; void main(){ vec3 N = normalize(vn); if (!gl_FrontFacing) N = -N; float d = max(dot(N, normalize(vec3(0.35, 0.55, 1.0))), 0.0); float f = pow(1.0 - abs(N.z), 3.0); vec3 c = col * (0.28 + 0.72 * d) + vec3(0.22, 0.74, 0.97) * f * 0.25; gl_FragColor = vec4(c, 1.0); }';
+    function sh(t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { this.setState({ viewer: 'error' }); return; }
+
+    var drag = null;
+    var down = function (e) { drag = { x: e.clientX, y: e.clientY }; v.auto = false; canvas.style.cursor = 'grabbing'; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} };
+    var move = function (e) { if (!drag) return; v.yaw += (e.clientX - drag.x) * 0.01; v.pitch = Math.max(-3.1, Math.min(0, v.pitch + (e.clientY - drag.y) * 0.01)); drag = { x: e.clientX, y: e.clientY }; };
+    var up = function () { drag = null; canvas.style.cursor = 'grab'; };
+    var wheel = function (e) { e.preventDefault(); v.zoom = Math.max(0.4, Math.min(3, v.zoom * (e.deltaY > 0 ? 1.1 : 0.9))); v.auto = false; };
+    var reset = function () { v.yaw = -0.65; v.pitch = -1.05; v.zoom = 1; v.auto = true; };
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('wheel', wheel, { passive: false });
+    canvas.addEventListener('dblclick', reset);
+    v.off = function () {
+      canvas.removeEventListener('pointerdown', down);
+      canvas.removeEventListener('pointermove', move);
+      canvas.removeEventListener('pointerup', up);
+      canvas.removeEventListener('pointercancel', up);
+      canvas.removeEventListener('wheel', wheel);
+      canvas.removeEventListener('dblclick', reset);
+    };
+
+    fetch(MODEL_URL).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(function (buf) {
+      if (self.v !== v) return;
+      var m = parseGLB(buf);
+      var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, m.P, gl.STATIC_DRAW);
+      var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, m.N, gl.STATIC_DRAW);
+      var lp = gl.getAttribLocation(prog, 'p'), ln = gl.getAttribLocation(prog, 'n');
+      var uMvp = gl.getUniformLocation(prog, 'mvp'), uMv = gl.getUniformLocation(prog, 'mv'), uCol = gl.getUniformLocation(prog, 'col');
+      var count = m.P.length / 3;
+      self.setState({ viewer: 'ready' });
+      var reduce = false;
+      try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (er) {}
+      var frame = function () {
+        if (self.v !== v) return;
+        var w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (w && h) {
+          var W = Math.round(w * dpr), H = Math.round(h * dpr);
+          if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+          if (v.auto && !reduce) v.yaw += 0.004;
+          gl.viewport(0, 0, W, H);
+          gl.clearColor(0.004, 0.016, 0.035, 1);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+          gl.enable(gl.DEPTH_TEST);
+          gl.useProgram(prog);
+          var dist = m.radius * 3.2 * v.zoom;
+          var view = M4.mul(M4.trans(0, 0, -dist), M4.mul(M4.rotX(v.pitch), M4.mul(M4.rotZ(v.yaw), M4.trans(-m.center[0], -m.center[1], -m.center[2]))));
+          var proj = M4.persp(0.6, W / H, dist / 50, dist * 4);
+          gl.uniformMatrix4fv(uMv, false, view);
+          gl.uniformMatrix4fv(uMvp, false, M4.mul(proj, view));
+          gl.uniform3fv(uCol, m.color);
+          gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.enableVertexAttribArray(ln); gl.vertexAttribPointer(ln, 3, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, count);
+        }
+        v.raf = requestAnimationFrame(frame);
+      };
+      v.raf = requestAnimationFrame(frame);
+    }).catch(function () { if (self.v === v) self.setState({ viewer: 'error' }); });
+  }
+
+  componentDidMount() {
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var drawn = false;
+    var loop = (t) => {
+      if (!reduce || !drawn) drawn = this.draw(reduce ? 4000 : t) || drawn;
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    clearTimeout(this.ct);
+    this.stopViewer();
+  }
+
+  draw(t) {
+    var c = this.cv;
+    if (!c) return false;
+    var w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    var g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+
+    var accent = this.props.accent || '#38bdf8';
+    var sec = t / 1000;
+    var top = 96, bot = h - 56;
+    var n = CHANNELS.length;
+    var lane = (bot - top) / n;
+    var pps = 120;
+
+    g.lineWidth = 1;
+    g.strokeStyle = 'rgba(48,54,61,0.6)';
+    var off = (sec * pps) % pps;
+    for (var x = w - off; x > 0; x -= pps) {
+      g.beginPath(); g.moveTo(Math.round(x) + 0.5, top - 12); g.lineTo(Math.round(x) + 0.5, bot + 8); g.stroke();
+    }
+
+    g.font = '10px "JetBrains Mono", monospace';
+    for (var i = 0; i < n; i++) {
+      var ch = CHANNELS[i];
+      var y0 = top + lane * (i + 0.5);
+      g.globalAlpha = 1;
+      g.strokeStyle = 'rgba(48,54,61,0.45)';
+      g.beginPath(); g.moveTo(0, y0 + 0.5); g.lineTo(w, y0 + 0.5); g.stroke();
+
+      g.strokeStyle = accent;
+      g.globalAlpha = i === 6 ? 0.85 : 0.38;
+      g.lineWidth = i === 6 ? 1.4 : 1.1;
+      g.beginPath();
+      for (var px = 0; px <= w; px += 2) {
+        var tt = sec - (w - px) / pps;
+        var v = 0;
+        for (var k = 0; k < ch.comps.length; k++) {
+          var cp = ch.comps[k];
+          var amp = cp.a;
+          if (cp.burst) amp *= 0.45 + 0.55 * Math.max(0, Math.sin(6.283 * cp.burst * tt + cp.p));
+          v += amp * Math.sin(6.283 * cp.f * tt + cp.p);
+        }
+        v += 0.05 * Math.sin(97.3 * tt + i * 3.1) * Math.sin(41.7 * tt + i);
+        var y = y0 - v * lane * 0.34;
+        if (px === 0) g.moveTo(px, y); else g.lineTo(px, y);
+      }
+      g.stroke();
+      g.lineWidth = 1;
+    }
+    g.globalAlpha = 1;
+    return true;
+  }
+
+  open(id) {
+    this.setState({ openId: id, tab: 'overview', gIdx: 0, lightbox: false, rView: 'video', copied: false });
+  }
+
+  renderVals() {
+    var s = this.state;
+    var accent = this.props.accent ?? '#38bdf8';
+    var tool = s.tool;
+
+    var usage = {};
+    PROJECTS.forEach(function (p) { p.tools.forEach(function (t) { usage[t] = (usage[t] || 0) + 1; }); });
+
+    var visible = PROJECTS.filter(function (p) { return s.filter === 'All' || p.cats.indexOf(s.filter) !== -1; });
+
+    var cards = visible.map((p) => {
+      var uses = tool ? p.tools.indexOf(tool) !== -1 : false;
+      return {
+        code: p.code, title: p.title, role: p.role, org: p.org, summary: p.summary, cats: p.cats,
+        border: uses ? AMBER : '#30363d',
+        opacity: tool && !uses ? 0.35 : 1,
+        codeColor: uses ? AMBER : accent,
+        toolChips: p.tools.map(function (t) {
+          var on = t === tool;
+          return { name: t, border: on ? AMBER : '#30363d', color: on ? '#0d1117' : '#c9d1d9', bg: on ? AMBER : 'transparent' };
+        }),
+        open: () => this.open(p.id)
+      };
+    });
+
+    var filters = FILTERS.map((f) => {
+      var on = s.filter === f;
+      var count = f === 'All' ? PROJECTS.length : PROJECTS.filter(function (p) { return p.cats.indexOf(f) !== -1; }).length;
+      return {
+        label: f, count: count, pressed: on ? 'true' : 'false',
+        bg: on ? accent : 'transparent', color: on ? '#0d1117' : '#c9d1d9', border: on ? accent : '#30363d',
+        pick: () => this.setState({ filter: f })
+      };
+    });
+
+    var skillGroups = SKILL_GROUPS.map((g) => ({
+      label: g.label,
+      tools: g.tools.map((t) => {
+        var on = t === tool;
+        var cnt = usage[t] || 0;
+        return {
+          name: t, count: cnt, pressed: on ? 'true' : 'false',
+          bg: on ? AMBER : 'transparent', color: on ? '#0d1117' : '#c9d1d9', border: on ? AMBER : '#30363d',
+          countColor: on ? '#0d1117' : '#8b949e',
+          pick: () => this.setState({ tool: on ? null : t, filter: on ? s.filter : 'All' })
+        };
+      })
+    }));
+
+    var toolStatus = 'No tool selected — showing all projects.';
+    var toolStatusColor = '#8b949e';
+    if (tool) {
+      var used = PROJECTS.filter(function (p) { return p.tools.indexOf(tool) !== -1; });
+      toolStatusColor = AMBER;
+      toolStatus = used.length
+        ? tool + ' → ' + used.map(function (p) { return p.code + ' ' + p.title; }).join('  ·  ')
+        : tool + ' → no listed project uses this yet.';
+    }
+
+    var op = PROJECTS.find(function (p) { return p.id === s.openId; }) || PROJECTS[0];
+    var m = {
+      code: op.code, title: op.title, role: op.role, org: op.org, summary: op.summary,
+      catLine: op.cats.join(' · '),
+      details: op.details.map(function (d, i) { return { n: String(i + 1).padStart(2, '0'), text: d }; }),
+      specs: op.specs.map(function (r) { return { k: r[0], v: r[1] }; }),
+      tools: op.tools, toolLine: op.tools.join(' · '),
+      galleryTitle: op.galleryTitle
+    };
+
+    var gal = op.gallery;
+    var gi = Math.min(s.gIdx, gal.length - 1);
+    var curRaw = gal[gi];
+    var cur = { label: curRaw.label, file: curRaw.file, src: curRaw.src, hasSrc: !!curRaw.src, noSrc: !curRaw.src };
+    var thumbs = gal.map((it, i) => ({
+      label: it.label, n: String(i + 1).padStart(2, '0'),
+      pressed: i === gi ? 'true' : 'false',
+      border: i === gi ? accent : '#30363d',
+      numColor: i === gi ? accent : '#8b949e',
+      pick: () => this.setState({ gIdx: i })
+    }));
+
+    var isRocket = op.id === 'rocket';
+    var rViews = [
+      { id: 'video', label: 'SIMULATION VIDEO' },
+      { id: 'plots', label: 'SCREENSHOTS & PLOTS' },
+      { id: 'code', label: 'MATLAB CODE' }
+    ].map((v) => {
+      var on = s.rView === v.id;
+      return {
+        label: v.label, pressed: on ? 'true' : 'false',
+        bg: on ? accent : 'transparent', color: on ? '#0d1117' : '#c9d1d9', border: on ? accent : '#30363d',
+        pick: () => this.setState({ rView: v.id })
+      };
+    });
+
+    var tabs = [
+      { id: 'overview', label: 'OVERVIEW' },
+      { id: 'specs', label: 'TECHNICAL SPECS' },
+      { id: 'media', label: 'MEDIA / DEMO' }
+    ].map((tb) => {
+      var on = s.tab === tb.id;
+      return {
+        label: tb.label, selected: on ? 'true' : 'false',
+        line: on ? accent : 'transparent', color: on ? '#e6edf3' : '#8b949e',
+        pick: () => this.setState({ tab: tb.id })
+      };
+    });
+
+    var modalOpen = !!s.openId;
+
+    return {
+      accent: accent,
+      setCanvas: this.setCanvas,
+      glRef: this.glRef,
+      viewerMsgShow: s.viewer !== 'ready',
+      viewerMsg: s.viewer === 'error' ? 'Could not load the 3D model in this browser (WebGL or file load failed).' : 'Loading hull model…',
+      links: [
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/niteesh-attiganal-jagadeesh-212813409/', target: '_blank', pending: false },
+        { label: 'GitHub', href: 'https://github.com/niteeshatt', target: '_blank', pending: false },
+        { label: 'Email', href: 'mailto:niteeshatt@gmail.com', target: '_self', pending: false },
+        { label: 'Resume (PDF)', href: 'assets/Niteesh_Attiganal_Jagadeesh_Resume.pdf', target: '_blank', pending: false }
+      ],
+      skillGroups: skillGroups,
+      toolActive: !!tool,
+      toolStatus: toolStatus,
+      toolStatusColor: toolStatusColor,
+      clearTool: () => this.setState({ tool: null }),
+      filters: filters,
+      cards: cards,
+      projectCountLabel: visible.length + ' OF ' + PROJECTS.length + ' ENTRIES · CLICK FOR DATASHEET',
+      timeline: TIMELINE.map(function (e) { return Object.assign({}, e, { dot: e.edu ? AMBER : accent }); }),
+
+      modalOpen: modalOpen,
+      m: m,
+      tabs: tabs,
+      tabOverview: s.tab === 'overview',
+      tabSpecs: s.tab === 'specs',
+      tabMedia: s.tab === 'media',
+      isWec: modalOpen && s.tab === 'media' && op.id === 'wec',
+      isRocket: isRocket,
+      rViews: rViews,
+      showVideo: isRocket && s.rView === 'video',
+      showGallery: !isRocket || s.rView === 'plots',
+      showCode: isRocket && s.rView === 'code',
+      cur: cur,
+      thumbs: thumbs,
+      gCounter: (gi + 1) + ' / ' + gal.length,
+      tradeRows: TRADE_ROWS,
+      codeLines: CODE_LINES,
+      copyLabel: s.copied ? 'COPIED ✓' : 'COPY',
+      copyColor: s.copied ? '#7ee787' : '#c9d1d9',
+      copyCode: () => {
+        var done = () => {
+          this.setState({ copied: true });
+          clearTimeout(this.ct);
+          this.ct = setTimeout(() => this.setState({ copied: false }), 1600);
+        };
+        try { navigator.clipboard.writeText(CODE.join('\n')).then(done, function () {}); } catch (e) {}
+      },
+
+      lightboxOpen: modalOpen && s.lightbox,
+      openLightbox: () => this.setState({ lightbox: true }),
+      closeLightbox: () => this.setState({ lightbox: false }),
+      prevImg: () => this.setState({ gIdx: (gi - 1 + gal.length) % gal.length }),
+      nextImg: () => this.setState({ gIdx: (gi + 1) % gal.length }),
+      closeModal: () => this.setState({ openId: null, lightbox: false }),
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }
+    };
+  }
+}
+
+window.addEventListener('DOMContentLoaded', function () {
+  mountDC({
+    root: document.getElementById('app'),
+    template: document.getElementById('page-template').innerHTML,
+    Component: Component,
+    props: {"accent": "#38bdf8"}
+  });
+});
+</script>
+</body>
+</html>
